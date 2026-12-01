@@ -1,0 +1,127 @@
+# Anotações — Case Fundação Vanzolini | DuckDB + Power BI
+
+## 1. Conferência inicial
+
+Comecei carregando as abas do Excel no DuckDB dentro do Visual Studio Code para entender o tamanho das bases e conferir os registros.
+
+- 75.781 inscritos na lista oficial.
+- 91 diretorias cadastradas.
+- 125.699 linhas somando as seis planilhas dos responsáveis.
+- Percebi que havia mais registros nas planilhas do que inscritos, então precisei verificar duplicidades e atualizações.
+
+## 2. Tratamento dos CPFs
+
+- Usei o CPF como chave para cruzar as bases.
+- Alguns identificadores perderam zeros à esquerda no Excel.
+- Padronizei os CPFs para 12 caracteres, seguindo o formato utilizado na base.
+- Encontrei 4 registros sem CPF.
+- Mantive o CPF como texto para não perder os zeros na exportação e no Power BI.
+- Não validei os dígitos verificadores, pois os identificadores da base possuem 12 posições.
+
+## 3. Consolidação das planilhas
+
+- Juntei as seis planilhas em uma única tabela.
+- Mantive a data, o responsável e a planilha de origem para conseguir rastrear os registros.
+- Encontrei CPFs repetidos em diferentes versões.
+- Para selecionar apenas um registro por pessoa, utilizei a planilha com a data mais recente.
+- Quando havia empate na última data, utilizei provisoriamente a menor frequência.
+- Identifiquei 7 CPFs com empate na última data.
+- Também encontrei 994 CPFs com conflitos entre versões.
+- Mantive esses casos registrados para conferência, sem considerar o desempate como uma correção definitiva.
+
+## 4. Padronização das diretorias
+
+- Encontrei nomes com espaços extras, abreviações e erros de digitação.
+- Padronizei os textos e criei algumas correspondências com a lista oficial.
+- Depois de selecionar a última versão dos registros, ainda havia 1.017 participantes associados a diretorias não oficiais.
+- São Paulo: 1.013 registros.
+- Paranapanema: 2 registros.
+- Lorena: 1 registro.
+- Ribeirão Pires: 1 registro.
+- Não associei esses nomes automaticamente a outras diretorias.
+- Uma correspondência envolvendo Taquaritinga foi considerada provisória e precisa de confirmação.
+
+## 5. Cálculo das certificações
+
+Usei a frequência para calcular os resultados, seguindo as regras do case.
+
+- Frequência igual a 0%: evadido.
+- Frequência de 75% ou mais: certificado.
+- Frequência maior que 0% e menor que 75%: não certificado.
+- Inscrito sem registro nas planilhas: sem registro.
+
+Resultado da consulta:
+
+- 74.353 certificados.
+- 488 não certificados.
+- 484 evadidos.
+- 456 sem registro.
+- Total: 75.781 inscritos.
+
+Preferi calcular a situação pela frequência em vez de confiar apenas no resultado informado nas planilhas, porque encontrei algumas divergências.
+
+## 6. Incompatibilidades encontradas
+
+Criei uma tabela separada para registrar os problemas identificados durante o tratamento.
+
+- 1.789 nomes divergentes.
+- 1.017 registros com diretoria não oficial.
+- 994 conflitos entre versões.
+- 456 inscritos sem registro.
+- 453 CPFs fora da lista oficial.
+- 74 divergências no resultado final informado.
+- 13 divergências no indicador de emissão do certificado.
+- 7 empates na última data.
+- 4 registros sem CPF.
+
+Total encontrado:
+
+- 4.807 ocorrências.
+- 4.752 CPFs distintos afetados.
+- Um CPF pode apresentar mais de uma incompatibilidade.
+
+Mantive as informações originais para comparação. Os casos que dependem de confirmação dos responsáveis não foram corrigidos automaticamente.
+
+## 7. Ranking das diretorias
+
+- Considerei apenas participantes com registro e vinculados às 91 diretorias oficiais.
+- Calculei a taxa dividindo os certificados pelos participantes com registro de cada diretoria.
+- Não utilizei o total de servidores como denominador, pois isso incluiria pessoas que podem não ter participado do curso.
+
+Resultado:
+
+- 91 diretorias avaliadas.
+- 74.308 participantes com registro.
+- 73.337 certificados.
+- Taxa geral de certificação dessa população: 98,69%.
+
+Três primeiras colocadas:
+
+- 1º São José dos Campos — 99,52%.
+- 2º São Vicente — 99,40%.
+- 3º Tupã — 99,32%.
+
+Como proposta, sugiro um reconhecimento institucional para as três diretorias e a divulgação de suas boas práticas. Antes disso, seria importante validar as inconsistências que possam afetar a classificação.
+
+## 8. Montagem do Power BI
+
+- Exportei as tabelas tratadas do DuckDB em CSV.
+- Importei os arquivos no Power BI.
+- Separei as tabelas fato e dimensão, utilizando os prefixos `f_` e `d_`.
+- Organizei as medidas DAX em uma tabela própria.
+- Durante a importação, precisei corrigir a tipagem dos CPFs para preservar os zeros à esquerda.
+- Mantive o tratamento principal no SQL e utilizei o Power BI principalmente para visualização.
+
+Dividi o painel em três páginas:
+
+- **Resultado:** indicadores gerais, situação dos inscritos, comparação entre diretorias e consulta individual.
+- **Incompatibilidades:** quantidade de ocorrências, CPFs afetados, tipos, gravidade e detalhamento dos problemas.
+- **Ranking:** classificação das 91 diretorias, taxas de certificação e comparação dos resultados.
+
+## 9. Observações finais
+
+- Consegui consolidar as planilhas e calcular os resultados utilizando as regras do case.
+- Separei as incompatibilidades para facilitar a conferência.
+- Mantive as decisões de tratamento nos scripts SQL, com consultas de teste entre as etapas.
+- Alguns registros ainda precisam de validação, principalmente os conflitos entre versões, as diretorias não oficiais e os nomes divergentes.
+- O painel apresenta os resultados calculados, mas não substitui a conferência dos casos sinalizados na auditoria.
