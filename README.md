@@ -101,11 +101,51 @@ Essa estrutura permite rastrear inconsistências sem comprometer a integridade d
 
 A camada de auditoria identificou 4.807 ocorrências de incompatibilidades.
 
-## 10. Dashboard
+## 10. Dashboard — Power BI
 
-O dashboard foi desenvolvido para apresentar os resultados de certificação, indicadores de qualidade de dados e ranking das diretorias.
+O relatório analítico foi estruturado em três páginas,
+cada uma direcionada a uma necessidade de negócio.
 
-As visualizações permitem acompanhar o desempenho dos participantes e identificar inconsistências que demandam investigação.
+### 1. Resultado das certificações
+
+Visão consolidada dos resultados de certificação,
+com indicadores gerais, distribuição de status,
+análise por diretoria e consulta individual.
+
+- 75.781 participantes inscritos.
+- 74.353 participantes certificados.
+- 98,71% de taxa de certificação.
+- 488 participantes não certificados.
+- 484 participantes evadidos.
+- 456 participantes sem registro.
+
+![Resultado das certificações](images/certification_results.png)
+
+### 2. Auditoria de incompatibilidades
+
+Camada de monitoramento da qualidade dos dados,
+desenvolvida para identificar, classificar e rastrear
+inconsistências entre as fontes de informação.
+
+- 4.807 ocorrências identificadas.
+- 4.752 identificadores distintos afetados.
+- 9 categorias de incompatibilidades.
+- 1.538 ocorrências de gravidade alta.
+- 3.269 ocorrências de gravidade média.
+
+![Auditoria de incompatibilidades](images/data_quality_audit.png)
+
+### 3. Ranking de desempenho das diretorias
+
+Análise comparativa do desempenho das diretorias,
+considerando a taxa de certificação dos participantes
+elegíveis para o ranking.
+
+- 91 diretorias avaliadas.
+- 74.308 participantes com registro no universo do ranking.
+- 73.337 participantes certificados no ranking.
+
+![Ranking das diretorias](images/directorate_ranking.png)
 
 ## 11. Competências demonstradas
 
