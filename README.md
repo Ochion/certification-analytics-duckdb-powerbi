@@ -119,7 +119,7 @@ análise por diretoria e consulta individual.
 - 484 participantes evadidos.
 - 456 participantes sem registro.
 
-![Resultado das certificações](./images/certification_results.png)
+![Resultado das certificações](certification_results.png)
 
 ### 2. Auditoria de incompatibilidades
 
@@ -133,7 +133,7 @@ inconsistências entre as fontes de informação.
 - 1.538 ocorrências de gravidade alta.
 - 3.269 ocorrências de gravidade média.
 
-![Auditoria de incompatibilidades](./images/data_quality_audit.png)
+![Auditoria de incompatibilidades](data_quality_audit.png)
 
 ### 3. Ranking de desempenho das diretorias
 
@@ -145,7 +145,7 @@ elegíveis para o ranking.
 - 74.308 participantes com registro no universo do ranking.
 - 73.337 participantes certificados no ranking.
 
-![Ranking das diretorias](./images/directorate_ranking.png)
+![Ranking das diretorias](directorate_ranking.png)
 
 ## 11. Competências demonstradas
 
